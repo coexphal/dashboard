@@ -15,3 +15,7 @@ Dashboard [v1.2.1]
 -
 + Cambiado el texto junto al QR a "Escanea para leer la noticia completa" para que no ocupe dos líneas.
 + Corregida la visualización del titular de las noticias, que se cortaba cuando el titular superaba las 3 líneas de extensión.
+
+Dashboard [v1.2.2]
+-
++ Cambiado el fetching de la hora local. Ahora el dashboard ya no usa la hora local del equipo, sino desde varios servidores online.
