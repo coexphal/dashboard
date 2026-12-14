@@ -333,15 +333,51 @@ function ajustar(){
 }
 addEventListener('resize', ajustar); ajustar();
 
-// Reloj
+// Reloj: la hora sale de un servidor de hora en internet, no del reloj del equipo.
+// Se guarda la diferencia (desfase) entre el servidor y el equipo y se aplica en cada segundo;
+// se vuelve a sincronizar cada SYNC_MIN minutos. Si ninguna fuente responde, se sigue con el último desfase
+// (o con la hora del equipo si nunca hubo conexión) y se reintenta en 30 s.
+const SYNC_MIN = 10;
+let desfase = 0, sincronizado = false;
+const ahora = () => new Date(Date.now() + desfase);
+
+// Cada fuente devuelve la hora real en milisegundos (UTC desde 1970)
+const FUENTES = [
+  async s => (await (await fetch('https://worldtimeapi.org/api/timezone/Etc/UTC', {cache:'no-store', signal:s})).json()).unixtime * 1000 + 500,
+  async s => Date.parse((await (await fetch('https://timeapi.io/api/time/current/zone?timeZone=UTC', {cache:'no-store', signal:s})).json()).dateTime.slice(0,23) + 'Z'),
+  async s => {   // cabecera Date del propio servidor que sirve esta página (solo si se abre por http/https)
+    const r = await fetch(location.href.split('#')[0], {method:'HEAD', cache:'no-store', signal:s});
+    const d = Date.parse(r.headers.get('Date')); if(isNaN(d)) throw new Error('sin Date'); return d + 500;
+  }
+];
+async function sincronizar(){
+  for(const f of FUENTES){
+    try{
+      const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const to = setTimeout(() => ctl && ctl.abort(), 8000);
+      const t0 = Date.now();
+      const hora = await f(ctl ? ctl.signal : undefined);
+      clearTimeout(to);
+      const rtt = Date.now() - t0;
+      if(!isFinite(hora)) throw new Error('hora no válida');
+      desfase = hora + rtt/2 - Date.now();      // se compensa la mitad del tiempo de ida y vuelta
+      sincronizado = true;
+      reloj();
+      return setTimeout(sincronizar, SYNC_MIN*60*1000);
+    }catch(e){ /* se prueba la siguiente fuente */ }
+  }
+  setTimeout(sincronizar, 30*1000);
+}
 function reloj(){
-  const now = new Date();
+  const now = ahora();
   document.getElementById('hm').textContent =
     now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
   document.getElementById('fecha').textContent =
     now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:TZ});
 }
-reloj(); setInterval(reloj, 1000);
+// Se repinta justo al cambiar cada segundo, para que el minuto cambie a su hora exacta
+(function tic(){ reloj(); setTimeout(tic, 1000 - ahora().getMilliseconds() + 5); })();
+sincronizar();
 
 // Clima (Open-Meteo, sin clave)
 const WMO = {
