@@ -92,10 +92,42 @@
   .nt-vacio{flex:none;width:100%;font-size:24px;color:var(--apagado);align-self:center}
 
   .estado{position:absolute;right:48px;bottom:10px;font-size:14px;color:var(--apagado)}
+  /* ====== NAVIDAD ======
+     Todo lo navideño cuelga de la clase .navidad del #stage, que se activa sola entre el 1 de diciembre y el 6 de enero
+     (según la hora online). Fuera de esas fechas el dashboard se ve exactamente igual que siempre. */
+  .marco{position:relative}
+  .nv{display:none}
+  .navidad .nv{display:block}
+  .navidad{background:linear-gradient(180deg,#d9f0f3 0%,#eef8fa 22%,#fbfeff 52%,#fff 78%)}
+  .navidad .logo{background:transparent;padding-top:22px;position:relative;z-index:1}
+  .navidad .bloque,.navidad .noticias{position:relative;z-index:1}
+  .navidad .marco{background:#fff}
+  #nieve{position:absolute;left:0;top:0;width:688px;height:1032px;pointer-events:none;z-index:0}
+  #guirnalda{position:absolute;left:0;top:0;width:688px;height:44px;pointer-events:none;z-index:6;overflow:visible}
+  #guirnalda .luz{animation:titila 2.4s ease-in-out infinite;filter:drop-shadow(0 0 3px currentColor)}
+  #guirnalda .luz:nth-of-type(4n+2){animation-delay:.6s}
+  #guirnalda .luz:nth-of-type(4n+3){animation-delay:1.2s}
+  #guirnalda .luz:nth-of-type(4n+4){animation-delay:1.8s}
+  @keyframes titila{0%,100%{opacity:1}50%{opacity:.3}}
+  .cinta{position:absolute;left:0;right:0;bottom:0;height:10px;z-index:6;pointer-events:none;
+    background:repeating-linear-gradient(-45deg,#d21146 0 9px,#fff 9px 18px);box-shadow:0 -1px 0 rgba(34,30,32,.06)}
+  .navidad .estado{bottom:18px;z-index:2}
+  .acebo{position:absolute;width:80px;height:60px;pointer-events:none;z-index:4}
+  .acebo-1{top:-22px;left:-14px;transform:scaleX(-1)}
+  .acebo-2{bottom:-20px;right:-14px;transform:rotate(180deg)}
+  .fiesta{display:none;margin-top:4px;font-size:16px;font-weight:600;line-height:1.2;color:var(--carmesi);text-align:center}
+  .navidad .fiesta{display:block}
+  .navidad .puntos i.act{background:var(--carmesi)}
+  @media (prefers-reduced-motion:reduce){#guirnalda .luz{animation:none}}
 </style>
 </head>
 <body>
 <div id="stage">
+  <!-- Decoración navideña (solo visible con .navidad) -->
+  <canvas id="nieve" class="nv" width="1376" height="2064"></canvas>
+  <svg id="guirnalda" class="nv" viewBox="0 0 688 44" aria-hidden="true"></svg>
+  <div class="cinta nv"></div>
+
 
   <header class="logo" id="logo">
     <svg role="img" aria-label="Coexphal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300.59 73.28">
@@ -162,6 +194,16 @@
     <div class="marco marco-reloj">
       <div class="hora"><span id="hm">--:--</span></div>
       <div class="fecha" id="fecha"></div>
+      <div class="fiesta" id="fiesta"></div>
+      <svg class="acebo nv acebo-1" viewBox="0 0 62 46" aria-hidden="true">
+        <g id="h1" transform="translate(31 30)">
+          <g transform="rotate(-28) scale(.95)"><path d="M0,0 C3,-5 6,-7 9,-6 C10,-10 14,-10 16,-7 C19,-11 23,-9 24,-5 C28,-6 32,-3 36,0 C32,3 28,6 24,5 C23,9 19,11 16,7 C14,10 10,10 9,6 C6,7 3,5 0,0Z" fill="#1f7a3d"/><path d="M3,0 L33,0" stroke="#4fbf72" stroke-width="1.2" stroke-linecap="round" fill="none"/></g>
+          <g transform="rotate(-152) scale(.95)"><path d="M0,0 C3,-5 6,-7 9,-6 C10,-10 14,-10 16,-7 C19,-11 23,-9 24,-5 C28,-6 32,-3 36,0 C32,3 28,6 24,5 C23,9 19,11 16,7 C14,10 10,10 9,6 C6,7 3,5 0,0Z" fill="#17652f"/><path d="M3,0 L33,0" stroke="#4fbf72" stroke-width="1.2" stroke-linecap="round" fill="none"/></g>
+          <g transform="rotate(-90) scale(.8)"><path d="M0,0 C3,-5 6,-7 9,-6 C10,-10 14,-10 16,-7 C19,-11 23,-9 24,-5 C28,-6 32,-3 36,0 C32,3 28,6 24,5 C23,9 19,11 16,7 C14,10 10,10 9,6 C6,7 3,5 0,0Z" fill="#2b8f4b"/></g>
+          <circle cx="-5" cy="2" r="4.2" fill="#d21146"/><circle cx="5" cy="2.5" r="4.2" fill="#d21146"/><circle cx="0" cy="-3" r="4.2" fill="#e0154d"/>
+          <circle cx="-6.2" cy="0.8" r="1.2" fill="#fff" opacity=".8"/><circle cx="3.8" cy="1.3" r="1.2" fill="#fff" opacity=".8"/><circle cx="-1.2" cy="-4.2" r="1.2" fill="#fff" opacity=".8"/>
+        </g>
+      </svg>
     </div>
     <div class="marco marco-tiempo">
       <div class="ciudad">ALMERÍA</div>
@@ -171,6 +213,16 @@
       </div>
       <div class="desc" id="desc">Cargando clima…</div>
       <div class="rango" id="rango"></div>
+    
+      <svg class="acebo nv acebo-2" viewBox="0 0 62 46" aria-hidden="true">
+        <g id="h2" transform="translate(31 30)">
+          <g transform="rotate(-28) scale(.95)"><path d="M0,0 C3,-5 6,-7 9,-6 C10,-10 14,-10 16,-7 C19,-11 23,-9 24,-5 C28,-6 32,-3 36,0 C32,3 28,6 24,5 C23,9 19,11 16,7 C14,10 10,10 9,6 C6,7 3,5 0,0Z" fill="#1f7a3d"/><path d="M3,0 L33,0" stroke="#4fbf72" stroke-width="1.2" stroke-linecap="round" fill="none"/></g>
+          <g transform="rotate(-152) scale(.95)"><path d="M0,0 C3,-5 6,-7 9,-6 C10,-10 14,-10 16,-7 C19,-11 23,-9 24,-5 C28,-6 32,-3 36,0 C32,3 28,6 24,5 C23,9 19,11 16,7 C14,10 10,10 9,6 C6,7 3,5 0,0Z" fill="#17652f"/><path d="M3,0 L33,0" stroke="#4fbf72" stroke-width="1.2" stroke-linecap="round" fill="none"/></g>
+          <g transform="rotate(-90) scale(.8)"><path d="M0,0 C3,-5 6,-7 9,-6 C10,-10 14,-10 16,-7 C19,-11 23,-9 24,-5 C28,-6 32,-3 36,0 C32,3 28,6 24,5 C23,9 19,11 16,7 C14,10 10,10 9,6 C6,7 3,5 0,0Z" fill="#2b8f4b"/></g>
+          <circle cx="-5" cy="2" r="4.2" fill="#d21146"/><circle cx="5" cy="2.5" r="4.2" fill="#d21146"/><circle cx="0" cy="-3" r="4.2" fill="#e0154d"/>
+          <circle cx="-6.2" cy="0.8" r="1.2" fill="#fff" opacity=".8"/><circle cx="3.8" cy="1.3" r="1.2" fill="#fff" opacity=".8"/><circle cx="-1.2" cy="-4.2" r="1.2" fill="#fff" opacity=".8"/>
+        </g>
+      </svg>
     </div>
   </section>
 
@@ -374,7 +426,111 @@ function reloj(){
     now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
   document.getElementById('fecha').textContent =
     now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:TZ});
+  fiesta(now);
 }
+/* ====== NAVIDAD ====== */
+// Se activa sola del 1 de diciembre al 6 de enero (con la hora online, en la zona TZ).
+// Para probarla fuera de fechas, abre el dashboard con  ?navidad=1  (y  ?navidad=0  para forzar que esté apagada).
+const NAVIDAD_DESDE = [12, 1], NAVIDAD_HASTA = [1, 6];    // [mes, día], ambos incluidos
+let navidadOn = null;
+
+function enTemporada(m, d){
+  const [m1, d1] = NAVIDAD_DESDE, [m2, d2] = NAVIDAD_HASTA;
+  const v = m * 100 + d, a = m1 * 100 + d1, b = m2 * 100 + d2;
+  return a <= b ? (v >= a && v <= b) : (v >= a || v <= b);   // el periodo cruza el fin de año
+}
+function saludoFiesta(y, m, d){
+  const hoy = Date.UTC(y, m - 1, d);
+  const faltan = (mm, dd) => Math.round((Date.UTC(y, mm - 1, dd) - hoy) / 864e5);
+  const cuenta = (n, meta) => (n === 1 ? 'Falta 1 día para ' : 'Faltan ' + n + ' días para ') + meta;
+  if(m === 12){
+    if(d < 24) return '🎄 ' + cuenta(faltan(12, 25), 'Navidad');
+    if(d === 24) return '🎄 ¡Feliz Nochebuena!';
+    if(d === 25) return '🎄 ¡Feliz Navidad!';
+    if(d < 31) return '✨ ' + cuenta(faltan(12, 31), 'Nochevieja');
+    return '🥂 ¡Feliz Nochevieja!';
+  }
+  if(m === 1){
+    if(d === 1) return '🎉 ¡Feliz Año Nuevo ' + y + '!';
+    if(d < 5) return '⭐ ' + cuenta(faltan(1, 6), 'Reyes');
+    if(d === 5) return '👑 Mañana llegan los Reyes Magos';
+    if(d === 6) return '👑 ¡Feliz día de Reyes!';
+  }
+  return '🎄 ¡Felices Fiestas!';
+}
+function fiesta(now){
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:TZ, year:'numeric', month:'numeric', day:'numeric'})
+    .formatToParts(now).filter(x => x.type !== 'literal').map(x => [x.type, +x.value]));
+  const forzar = new URLSearchParams(location.search).get('navidad');
+  const on = forzar === '1' ? true : forzar === '0' ? false : enTemporada(p.month, p.day);
+  if(on !== navidadOn){
+    navidadOn = on;
+    document.getElementById('stage').classList.toggle('navidad', on);
+    if(on) nieveStart(); else nieveStop();
+  }
+  if(on) document.getElementById('fiesta').textContent = saludoFiesta(p.year, p.month, p.day);
+}
+
+// Guirnalda de luces: festones con bombillas que titilan
+(function guirnalda(){
+  const svg = document.getElementById('guirnalda'), W = 688, N = 6, w = W / N, y0 = 4, sag = 14;
+  const colores = ['#d21146', '#f5b82e', '#009fae', '#2bb559'];
+  let cable = 'M-8,0 L0,' + y0, luces = '', k = 0;
+  for(let i = 0; i < N; i++){
+    const x0 = i * w, xm = x0 + w / 2, x1 = x0 + w, cy = y0 + 2 * sag;
+    cable += ` Q${xm},${cy} ${x1},${y0}`;
+    for(const t of [.12, .31, .5, .69, .88]){
+      const px = (1-t)*(1-t)*x0 + 2*(1-t)*t*xm + t*t*x1, py = (1-t)*(1-t)*y0 + 2*(1-t)*t*cy + t*t*y0;
+      const dx = 2*(1-t)*(xm-x0) + 2*t*(x1-xm), dy = 2*(1-t)*(cy-y0) + 2*t*(y0-cy);
+      const ang = Math.atan2(dy, dx) * 180 / Math.PI, c = colores[k++ % colores.length];
+      luces += `<g class="luz" style="color:${c}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1.3)">`
+        + `<rect x="-1.6" y="0" width="3.2" height="3.4" rx=".8" fill="#1f5a34"/>`
+        + `<ellipse cx="0" cy="7" rx="3.3" ry="4.6" fill="${c}"/><ellipse cx="-1" cy="5.6" rx=".9" ry="1.5" fill="#fff" opacity=".7"/></g>`;
+    }
+  }
+  cable += ` L${W + 8},0`;
+  svg.innerHTML = `<path d="${cable}" fill="none" stroke="#1f5a34" stroke-width="2" stroke-linecap="round"/>` + luces;
+})();
+
+// Nieve: copos que caen despacio por detrás de los marcos (30 fps; quieta si el sistema pide menos movimiento)
+const NV_W = 688, NV_H = 1032;
+const nieveCv = document.getElementById('nieve'), nieveCtx = nieveCv.getContext('2d');
+const reducir = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+let copos = [], nieveRAF = 0;
+function nuevoCopo(arriba){
+  const grande = Math.random() < .14;
+  return {x:Math.random()*NV_W, y:arriba ? -16 : Math.random()*NV_H, r:(grande ? 9 + Math.random()*5 : 1.7 + Math.random()*3.3),
+          v:grande ? 15 + Math.random()*13 : 23 + Math.random()*43, fase:Math.random()*6.28, amp:8 + Math.random()*18, grande};
+}
+function pintarNieve(dt, t){
+  nieveCtx.setTransform(2, 0, 0, 2, 0, 0);
+  nieveCtx.clearRect(0, 0, NV_W, NV_H);
+  for(const c of copos){
+    c.y += c.v * dt;
+    if(c.y > NV_H + 16) Object.assign(c, nuevoCopo(true));
+    const x = c.x + Math.sin(t * .0006 + c.fase) * c.amp;
+    nieveCtx.beginPath(); nieveCtx.arc(x, c.y, c.r, 0, 6.2832);
+    if(c.grande){ nieveCtx.fillStyle = 'rgba(0,159,174,.10)'; nieveCtx.fill(); }
+    else{
+      nieveCtx.fillStyle = 'rgba(255,255,255,.96)'; nieveCtx.fill();
+      nieveCtx.lineWidth = 1; nieveCtx.strokeStyle = 'rgba(0,159,174,.38)'; nieveCtx.stroke();
+    }
+  }
+}
+function nieveStart(){
+  if(!copos.length) copos = Array.from({length:60}, () => nuevoCopo(false));
+  if(reducir){ pintarNieve(0, 0); return; }
+  let ult = performance.now();
+  const paso = t => {
+    nieveRAF = requestAnimationFrame(paso);
+    if(t - ult < 33) return;                    // ~30 fps
+    pintarNieve(Math.min((t - ult) / 1000, .1), t); ult = t;
+  };
+  cancelAnimationFrame(nieveRAF);
+  nieveRAF = requestAnimationFrame(paso);
+}
+function nieveStop(){ cancelAnimationFrame(nieveRAF); nieveCtx.clearRect(0, 0, nieveCv.width, nieveCv.height); }
+
 // Se repinta justo al cambiar cada segundo, para que el minuto cambie a su hora exacta
 (function tic(){ reloj(); setTimeout(tic, 1000 - ahora().getMilliseconds() + 5); })();
 sincronizar();
