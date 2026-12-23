@@ -19,3 +19,8 @@ Dashboard [v1.2.1]
 Dashboard [v1.2.2]
 -
 + Cambiado el fetching de la hora local. Ahora el dashboard ya no usa la hora local del equipo, sino desde varios servidores online.
+
+Dashboard [v1.2.3]
+-
++ Añadida decoración navideña automática.
+
